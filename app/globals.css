@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #f6f0e8;
+  --cocoa: #6b432e;
+  --honey: #d49b54;
+  --sage: #89967c;
+  --blush: #e6c9b8;
+  --terracotta: #d77c6a;
+  --ink: #27231f;
+  --soft-white: #fffcf7;
+
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: var(--soft-white);
+  --card-foreground: var(--ink);
+  --primary: var(--cocoa);
+  --primary-foreground: var(--soft-white);
+  --secondary: var(--blush);
+  --secondary-foreground: var(--ink);
+  --muted: color-mix(in oklab, var(--blush) 35%, var(--cream));
+  --muted-foreground: color-mix(in oklab, var(--ink) 68%, var(--cream));
+  --accent: var(--honey);
+  --accent-foreground: var(--ink);
+  --destructive: var(--terracotta);
+  --border: color-mix(in oklab, var(--cocoa) 14%, transparent);
+  --ring: var(--honey);
+  --radius: 1.25rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --color-cream: var(--cream);
+  --color-cocoa: var(--cocoa);
+  --color-honey: var(--honey);
+  --color-sage: var(--sage);
+  --color-blush: var(--blush);
+  --color-terracotta: var(--terracotta);
+  --color-ink: var(--ink);
+  --color-soft-white: var(--soft-white);
+
+  --radius-sm: calc(var(--radius) - 0.75rem);
+  --radius-md: calc(var(--radius) - 0.5rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.5rem);
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --shadow-plate: 0 18px 30px -14px color-mix(in oklab, var(--cocoa) 45%, transparent),
+    0 4px 10px -4px color-mix(in oklab, var(--cocoa) 25%, transparent);
+  --shadow-soft: 0 10px 30px -18px color-mix(in oklab, var(--cocoa) 40%, transparent);
+
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-drawer: drawer 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes drawer {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  dialog::backdrop {
+    background: color-mix(in oklab, var(--ink) 45%, transparent);
+    backdrop-filter: blur(2px);
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
