@@ -54,6 +54,11 @@
   --color-ink: var(--ink);
   --color-soft-white: var(--soft-white);
 
+  /* Darkened brand tones for text on tinted status backgrounds (AA contrast). */
+  --color-sage-ink: color-mix(in oklab, var(--sage) 42%, var(--ink));
+  --color-honey-ink: color-mix(in oklab, var(--honey) 38%, var(--ink));
+  --color-terracotta-ink: color-mix(in oklab, var(--terracotta) 48%, var(--ink));
+
   --radius-sm: calc(var(--radius) - 0.75rem);
   --radius-md: calc(var(--radius) - 0.5rem);
   --radius-lg: var(--radius);
@@ -119,6 +124,32 @@
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #invoice-print,
+  #invoice-print *,
+  #qr-print,
+  #qr-print * {
+    visibility: visible;
+  }
+
+  #invoice-print,
+  #qr-print {
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: 100%;
+    border: 0;
+  }
+
+  dialog {
+    position: static !important;
+    box-shadow: none !important;
   }
 }
 
